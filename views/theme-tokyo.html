@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>KAIRO — Digital Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060810;--surface:#0d1020;--border:#1a2040;
+  --cyan:#00f5ff;--pink:#ff2d7a;--green:#39ff14;
+  --text:#c8d8f0;--muted:#4a5578;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+
+/* Scanlines */
+body::after{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none;z-index:9999;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:20px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,8,16,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Share Tech Mono',monospace;font-size:20px;
+  color:var(--cyan);letter-spacing:.15em;
+  text-shadow:0 0 20px rgba(0,245,255,0.5);
+}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;
+  transition:color .2s;font-weight:600;
+}
+.nav-links a:hover{color:var(--cyan);}
+.nav-status{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--green);
+}
+.status-dot{
+  width:8px;height:8px;background:var(--green);border-radius:50%;
+  box-shadow:0 0 8px var(--green);
+  animation:blink 1.4s ease-in-out infinite;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:80px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+/* Grid bg */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 40%,transparent 100%);
+}
+/* Glow orbs */
+.hero::after{
+  content:'';position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(0,245,255,0.08) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;
+  padding:0 60px;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.hero-tag{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--cyan);letter-spacing:.3em;margin-bottom:28px;
+  display:flex;align-items:center;gap:16px;
+  animation:fadeUp .8s ease .2s both;
+}
+.hero-tag::before{content:'//';color:var(--muted);}
+.hero-title{
+  font-size:clamp(48px,6vw,88px);font-weight:700;
+  line-height:1.0;margin-bottom:28px;letter-spacing:-.01em;
+  color:#fff;
+  animation:fadeUp .8s ease .4s both;
+}
+.hero-title .accent{
+  color:var(--cyan);
+  text-shadow:0 0 40px rgba(0,245,255,0.4);
+}
+.hero-title .accent2{color:var(--pink);text-shadow:0 0 40px rgba(255,45,122,0.4);}
+
+.hero-desc{
+  font-size:15px;line-height:1.7;color:var(--muted);
+  max-width:420px;margin-bottom:48px;font-weight:300;
+  animation:fadeUp .8s ease .6s both;
+}
+
+.hero-actions{display:flex;gap:16px;animation:fadeUp .8s ease .8s both;}
+.btn-neon{
+  padding:14px 36px;border:1px solid var(--cyan);
+  color:var(--cyan);text-decoration:none;
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;
+  transition:all .3s;position:relative;overflow:hidden;
+  font-family:'Share Tech Mono',monospace;
+}
+.btn-neon::before{
+  content:'';position:absolute;inset:0;
+  background:var(--cyan);transform:translateX(-101%);transition:transform .3s;z-index:-1;
+}
+.btn-neon:hover{color:var(--bg);}
+.btn-neon:hover::before{transform:translateX(0);}
+.btn-ghost-neon{
+  padding:14px 36px;border:1px solid var(--border);
+  color:var(--muted);text-decoration:none;
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;
+  transition:all .3s;font-family:'Share Tech Mono',monospace;
+}
+.btn-ghost-neon:hover{border-color:var(--pink);color:var(--pink);}
+
+/* Right side - HUD display */
+.hero-hud{
+  position:relative;animation:fadeUp .8s ease .5s both;
+}
+.hud-frame{
+  border:1px solid var(--border);background:var(--surface);
+  padding:32px;position:relative;
+}
+.hud-frame::before{
+  content:'SYSTEM.STATUS';position:absolute;top:-10px;left:20px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  background:var(--surface);padding:0 8px;color:var(--cyan);
+  letter-spacing:.15em;
+}
+.hud-frame::after{
+  content:'';position:absolute;
+  top:0;right:0;
+  border-top:20px solid var(--cyan);
+  border-left:20px solid transparent;
+}
+.hud-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--border);
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+}
+.hud-row:last-child{border-bottom:0;}
+.hud-label{color:var(--muted);letter-spacing:.15em;}
+.hud-val{color:var(--cyan);}
+.hud-val.pink{color:var(--pink);}
+.hud-val.green{color:var(--green);}
+.hud-bar{
+  width:80px;height:4px;background:var(--border);
+  position:relative;overflow:hidden;
+}
+.hud-bar-fill{
+  position:absolute;left:0;top:0;height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));
+  animation:barLoad 2s ease both;
+}
+.hud-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;
+}
+.hud-stat{background:rgba(0,245,255,0.04);padding:20px;text-align:center;}
+.hud-stat-num{
+  font-family:'Share Tech Mono',monospace;font-size:32px;color:var(--cyan);
+  text-shadow:0 0 20px rgba(0,245,255,0.3);
+}
+.hud-stat-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* ── SERVICES ── */
+.services{padding:120px 60px;max-width:1200px;margin:0 auto;}
+.sec-label{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:var(--cyan);letter-spacing:.3em;margin-bottom:48px;
+  display:flex;align-items:center;gap:16px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.svc-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:48px 40px;transition:all .3s;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));
+  transform:scaleX(0);transition:transform .3s;
+}
+.svc-card:hover{border-color:rgba(0,245,255,0.3);transform:translateY(-4px);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-icon{font-size:28px;margin-bottom:24px;}
+.svc-name{
+  font-size:20px;font-weight:700;color:#fff;
+  margin-bottom:14px;letter-spacing:.02em;
+}
+.svc-desc{font-size:13px;line-height:1.8;color:var(--muted);font-weight:300;}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  overflow:hidden;padding:16px 0;margin:0 0 0;
+  background:rgba(0,245,255,0.02);
+}
+.ticker-track{display:flex;animation:ticker 22s linear infinite;}
+.ticker-item{
+  font-family:'Share Tech Mono',monospace;font-size:13px;
+  color:var(--muted);padding:0 48px;white-space:nowrap;
+  display:flex;align-items:center;gap:48px;letter-spacing:.2em;
+}
+.ticker-item::before{content:'◈';color:var(--cyan);}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:40px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.foot-logo{font-family:'Share Tech Mono',monospace;font-size:18px;color:var(--cyan);text-shadow:0 0 20px rgba(0,245,255,0.3);}
+.foot-copy{font-size:11px;color:var(--muted);letter-spacing:.1em;}
+.foot-links{display:flex;gap:24px;}
+.foot-links a{font-size:10px;letter-spacing:.2em;color:var(--muted);text-decoration:none;text-transform:uppercase;transition:color .2s;}
+.foot-links a:hover{color:var(--cyan);}
+
+/* ── ANIMATIONS ── */
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes barLoad{from{width:0;}to{width:var(--w,100%);}}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s;}
+.reveal.on{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KAIRO_SYS</div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Lab</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    SYSTEMS ONLINE
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">DIGITAL INNOVATION STUDIO</div>
+      <h1 class="hero-title">
+        BUILDING<br/>
+        THE <span class="accent">NEXT</span><br/>
+        <span class="accent2">DIGITAL</span><br/>
+        REALITY
+      </h1>
+      <p class="hero-desc">We engineer immersive digital experiences at the intersection of design, technology, and human behavior.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-neon">Explore Work</a>
+        <a href="#" class="btn-ghost-neon">Init Contact</a>
+      </div>
+    </div>
+    <div class="hero-hud">
+      <div class="hud-frame">
+        <div class="hud-row">
+          <span class="hud-label">ACTIVE_PROJECTS</span>
+          <span class="hud-val">012</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">CLIENT_SATISFACTION</span>
+          <span class="hud-val green">99.2%</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">DESIGN_LOAD</span>
+          <div class="hud-bar"><div class="hud-bar-fill" style="--w:78%"></div></div>
+        </div>
+        <div class="hud-row">
+          <span class="hud-label">STATUS</span>
+          <span class="hud-val pink">ACCEPTING_CLIENTS</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-stat"><div class="hud-stat-num">120+</div><div class="hud-stat-lbl">Projects</div></div>
+        <div class="hud-stat"><div class="hud-stat-num">6yr</div><div class="hud-stat-lbl">Experience</div></div>
+        <div class="hud-stat"><div class="hud-stat-num">98%</div><div class="hud-stat-lbl">Retention</div></div>
+        <div class="hud-stat"><div class="hud-stat-num">24/7</div><div class="hud-stat-lbl">Support</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item">UI ENGINEERING</div>
+    <div class="ticker-item">MOTION DESIGN</div>
+    <div class="ticker-item">BRAND SYSTEMS</div>
+    <div class="ticker-item">WEB3 EXPERIENCES</div>
+    <div class="ticker-item">AI INTERFACES</div>
+    <div class="ticker-item">3D WORLDS</div>
+    <div class="ticker-item">UI ENGINEERING</div>
+    <div class="ticker-item">MOTION DESIGN</div>
+    <div class="ticker-item">BRAND SYSTEMS</div>
+    <div class="ticker-item">WEB3 EXPERIENCES</div>
+    <div class="ticker-item">AI INTERFACES</div>
+    <div class="ticker-item">3D WORLDS</div>
+  </div>
+</div>
+
+<section class="services reveal">
+  <div class="sec-label">// WHAT WE BUILD</div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">⬡</div>
+      <div class="svc-name">UI/UX Engineering</div>
+      <p class="svc-desc">Pixel-perfect interfaces with micro-interactions that guide and delight. Designed in Figma, shipped in code.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">◈</div>
+      <div class="svc-name">Brand Identity</div>
+      <p class="svc-desc">Visual systems built for scale. Logo, typography, color, motion — every touchpoint engineered for impact.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">⟁</div>
+      <div class="svc-name">Web Development</div>
+      <p class="svc-desc">High-performance websites and applications built with modern stacks. Fast. Secure. Scalable.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">KAIRO_SYS</div>
+  <div class="foot-copy">© 2025 Kairo Systems. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="#">Twitter</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

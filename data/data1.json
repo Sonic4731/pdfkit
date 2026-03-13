@@ -1,0 +1,48 @@
+{
+  "perusahaan": {
+    "nomor_seri": "04002500083338385",
+    "nama": "KM.CAPE DEH"
+  },
+  
+  "pengusaha": {
+    "nama": "NAMA PENGUSAHA",
+    "alamat": "JL. TEMBUS KALIMALANG NO.001",
+    "kota": "BEKASI",
+    "provinsi": "JAWA BARAT",
+    "kode_pos": "12345",
+    "kode": "#000000000000000000000",
+    "npwp": "1234567890123",
+    "tanggal": "10 Juni 2028"
+  },
+
+  "pembeli": {
+    "nama": "NAMA PEMBELI",
+    "alamat": "ALAMAT PEMBELI",
+    "kota": "BEKASI BARAT",
+    "provinsi": "JAWA BARAT",
+    "kode": "#000000000000000000000",
+    "npwp": "953993557501000",
+    "nik": "-",
+    "paspor": "-",
+    "identitas": "-",
+    "email": "-"
+  },
+
+  "barang": {
+    "kode": "271000",
+    "nama": "Minyak Diesel",
+    "harga": "Rp 9.000",
+    "qty": "32.000,00 Liter",
+    "persen": "(0,00%)",
+    "ppnbm": "Rp 0,00",
+    "total": "288.000.000,00"
+  },
+
+  "pajak": {
+    "total": "288.000.000,00",
+    "potongan": "0,00",
+    "dpp": "346.846.500,00",
+    "ppn": "41.621.580,00",
+    "ppnbm": "0,00"
+  }
+}

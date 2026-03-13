@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA — Studio Kreatif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a08;
+      --cream: #f5f0e8;
+      --gold: #c8a96e;
+      --gold-light: #e8d5a3;
+      --rust: #b85c38;
+      --sage: #6b7c5e;
+      --text: #e8e4dc;
+      --muted: #6e6a62;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.35s ease;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* Noise Texture Overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9997;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: normal;
+    }
+
+    nav::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,8,0.9), transparent);
+      pointer-events: none;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+
+    .nav-cta {
+      position: relative;
+      z-index: 1;
+      padding: 10px 24px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 60px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 1.0;
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 380px;
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .btn-primary {
+      padding: 16px 40px;
+      background: var(--gold);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: color 0.3s;
+    }
+
+    .btn-secondary::after {
+      content: '→';
+      transition: transform 0.3s;
+    }
+
+    .btn-secondary:hover { color: var(--cream); }
+    .btn-secondary:hover::after { transform: translateX(6px); }
+
+    /* Hero Right - Visual */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 80% at 60% 40%, rgba(200,169,110,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 80% 80%, rgba(184,92,56,0.1) 0%, transparent 50%),
+        linear-gradient(135deg, #12120e 0%, #1a1a14 50%, #0e0e0a 100%);
+    }
+
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.2);
+      animation: spin 20s linear infinite;
+    }
+
+    .hero-circle:nth-child(1) {
+      width: 500px; height: 500px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-circle:nth-child(2) {
+      width: 350px; height: 350px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-direction: reverse;
+      animation-duration: 15s;
+    }
+
+    .hero-circle:nth-child(3) {
+      width: 200px; height: 200px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 10s;
+    }
+
+    .hero-dot {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      top: 50%;
+      left: calc(50% + 250px);
+      transform-origin: -250px 0;
+      animation: spin 20s linear infinite;
+    }
+
+    .hero-orb {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(200,169,110,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .hero-number {
+      position: absolute;
+      bottom: 80px;
+      right: 60px;
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(200,169,110,0.06);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Vertical text */
+    .hero-vertical {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-wrap {
+      border-top: 1px solid rgba(200,169,110,0.15);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+      overflow: hidden;
+      padding: 18px 0;
+      background: rgba(200,169,110,0.03);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .marquee-item::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 8px;
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 140px 60px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+
+    .section-tag {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .section-link {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-link:hover { color: var(--gold); }
+    .section-link::after { content: '→'; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      padding: 56px 48px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(200,169,110,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,169,110,0.05) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover { border-color: rgba(200,169,110,0.25); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(200,169,110,0.08);
+      line-height: 1;
+      margin-bottom: 24px;
+      transition: color 0.4s;
+    }
+
+    .service-card:hover .service-num { color: rgba(200,169,110,0.14); }
+
+    .service-icon {
+      width: 40px; height: 40px;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+
+    .service-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .service-desc {
+      font-size: 12px;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .service-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .service-tag {
+      padding: 5px 12px;
+      border: 1px solid rgba(200,169,110,0.2);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ===== WORK / PORTFOLIO ===== */
+    .work {
+      padding: 0 60px 140px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2px;
+    }
+
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      background: #111110;
+      cursor: none;
+    }
+
+    .work-item:first-child { grid-row: 1 / 3; }
+
+    .work-thumb {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .work-item:hover .work-thumb { transform: scale(1.05); }
+
+    .work-bg-1 { background: linear-gradient(135deg, #1a1208 0%, #2d1f0a 50%, #1a1208 100%); }
+    .work-bg-2 { background: linear-gradient(135deg, #0d1318 0%, #152030 50%, #0d1318 100%); }
+    .work-bg-3 { background: linear-gradient(135deg, #14100d 0%, #261a14 50%, #14100d 100%); }
+
+    .work-shape {
+      opacity: 0.3;
+      position: absolute;
+    }
+
+    .work-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 36px;
+      background: linear-gradient(to top, rgba(10,10,8,0.95) 0%, transparent 100%);
+      transform: translateY(10px);
+      transition: transform 0.4s ease;
+    }
+
+    .work-item:hover .work-info { transform: translateY(0); }
+
+    .work-category {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      padding: 100px 60px;
+      border-top: 1px solid rgba(200,169,110,0.1);
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      padding: 40px 60px;
+      border-right: 1px solid rgba(200,169,110,0.1);
+      text-align: center;
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .stat-num span { color: var(--gold); }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial {
+      padding: 140px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      color: rgba(200,169,110,0.1);
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 48px;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 36px);
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.5;
+      margin-bottom: 48px;
+    }
+
+    .quote-author {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .quote-author::before, .quote-author::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: rgba(200,169,110,0.3);
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      margin: 0 60px 140px;
+      padding: 100px 80px;
+      background: linear-gradient(135deg, #13110c 0%, #1d1912 50%, #13110c 100%);
+      border: 1px solid rgba(200,169,110,0.15);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(200,169,110,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .cta-title em { color: var(--gold); font-style: italic; }
+
+    .cta-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 56px;
+      position: relative;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .btn-outline {
+      padding: 16px 40px;
+      border: 1px solid rgba(200,169,110,0.4);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.05);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 60px;
+      border-top: 1px solid rgba(200,169,110,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-socials a {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.8; }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes scrollLine {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-item:first-child { grid-row: auto; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 24px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hero-left { padding: 100px 24px 60px; }
+      .services { padding: 80px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-logo">NOV<span>A</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#work">Karya</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Mulai Proyek</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Studio Kreatif Digital</div>
+      <h1 class="hero-title">
+        Kami Membuat<br />
+        Karya yang <em>Berbicara</em>
+      </h1>
+      <p class="hero-desc">
+        NOVA adalah studio desain & pengembangan digital yang berspesialisasi dalam menciptakan pengalaman visual yang tak terlupakan dan berkesan mendalam.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">Lihat Portofolio</a>
+        <a href="#about" class="btn-secondary">Tentang Kami</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-circle"></div>
+        <div class="hero-circle"></div>
+        <div class="hero-circle"></div>
+        <div class="hero-dot"></div>
+        <div class="hero-orb"></div>
+      </div>
+      <div class="hero-number">02</div>
+      <div class="hero-vertical">Est. 2019 — Jakarta</div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      Gulir ke bawah
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Desain Web</div>
+      <div class="marquee-item">Branding</div>
+      <div class="marquee-item">UI/UX Design</div>
+      <div class="marquee-item">Pengembangan Digital</div>
+      <div class="marquee-item">Motion Design</div>
+      <div class="marquee-item">Strategi Kreatif</div>
+      <div class="marquee-item">Desain Web</div>
+      <div class="marquee-item">Branding</div>
+      <div class="marquee-item">UI/UX Design</div>
+      <div class="marquee-item">Pengembangan Digital</div>
+      <div class="marquee-item">Motion Design</div>
+      <div class="marquee-item">Strategi Kreatif</div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Apa yang Kami Tawarkan</div>
+        <h2 class="section-title">Layanan<br />Kami</h2>
+      </div>
+      <a href="#contact" class="section-link">Konsultasi Gratis</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-name">Desain & Branding</div>
+        <p class="service-desc">Membangun identitas visual yang kuat dan konsisten, dari logo hingga panduan merek lengkap yang mencerminkan nilai unik bisnis Anda.</p>
+        <div class="service-tag-list">
+          <span class="service-tag">Logo</span>
+          <span class="service-tag">Brand Guide</span>
+          <span class="service-tag">Visual Identity</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-name">UI/UX Design</div>
+        <p class="service-desc">Merancang antarmuka yang intuitif dan estetis, dengan pendekatan user-centered design untuk memastikan pengalaman pengguna yang sempurna.</p>
+        <div class="service-tag-list">
+          <span class="service-tag">Wireframe</span>
+          <span class="service-tag">Prototyping</span>
+          <span class="service-tag">Usability Testing</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-name">Pengembangan Web</div>
+        <p class="service-desc">Mengembangkan website dan aplikasi web berkinerja tinggi dengan teknologi terkini, responsif di semua perangkat dan dioptimalkan untuk SEO.</p>
+        <div class="service-tag-list">
+          <span class="service-tag">React</span>
+          <span class="service-tag">Next.js</span>
+          <span class="service-tag">CMS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="work" id="work">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-tag">Portofolio Terpilih</div>
+        <h2 class="section-title">Karya<br />Terbaru</h2>
+      </div>
+      <a href="#" class="section-link">Semua Proyek</a>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-item reveal">
+        <div class="work-thumb work-bg-1" style="min-height: 580px;">
+          <svg width="200" height="200" viewBox="0 0 200 200" class="work-shape" opacity="0.4">
+            <circle cx="100" cy="100" r="80" stroke="#c8a96e" stroke-width="1" fill="none"/>
+            <circle cx="100" cy="100" r="50" stroke="#c8a96e" stroke-width="0.5" fill="none"/>
+            <circle cx="100" cy="100" r="20" fill="rgba(200,169,110,0.2)"/>
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#c8a96e" stroke-width="0.5"/>
+            <line x1="100" y1="20" x2="100" y2="180" stroke="#c8a96e" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Branding & Web Design</div>
+          <div class="work-title">Aruna Luxury Resort</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb work-bg-2" style="min-height: 280px;">
+          <svg width="120" height="120" viewBox="0 0 120 120" opacity="0.5">
+            <rect x="20" y="20" width="80" height="80" stroke="#4a7fa5" stroke-width="1" fill="none"/>
+            <rect x="35" y="35" width="50" height="50" stroke="#4a7fa5" stroke-width="0.5" fill="rgba(74,127,165,0.1)"/>
+            <line x1="20" y1="60" x2="100" y2="60" stroke="#4a7fa5" stroke-width="0.5"/>
+          </svg>
+        </div>
+        <div class="work-info">
+          <div class="work-category">UI/UX Design</div>
+          <div class="work-title">FinTrack Dashboard</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb work-bg-3" style="min-height: 280px;">
+          <svg width="120" height="120" viewBox="0 0 120 120" opacity="0.5">
+            <polygon points="60,10 110,100 10,100" stroke="#b85c38" stroke-width="1" fill="none"/>
+            <polygon points="60,35 90,90 30,90" stroke="#b85c38" stroke-width="0.5" fill="rgba(184,92,56,0.1)"/>
+          </svg>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Identitas Visual</div>
+          <div class="work-title">Kopi Nusantara Brand</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats reveal">
+    <div class="stat-item">
+      <div class="stat-num">120<span>+</span></div>
+      <div class="stat-label">Proyek Selesai</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Klien Puas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Tahun Pengalaman</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15<span>+</span></div>
+      <div class="stat-label">Penghargaan</div>
+    </div>
+  </div>
+
+  <!-- Testimonial -->
+  <section class="testimonial reveal">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">NOVA mengubah visi kami menjadi kenyataan. Hasilnya melampaui ekspektasi—desain yang tidak hanya cantik, tetapi juga menghasilkan konversi nyata untuk bisnis kami.</p>
+    <div class="quote-author">Budi Santoso, CEO Aruna Group</div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section reveal" id="contact">
+    <h2 class="cta-title">Siap Memulai<br /><em>Proyek Anda?</em></h2>
+    <p class="cta-sub">Hubungi kami hari ini dan wujudkan ide terbaik Anda bersama tim kami.</p>
+    <div class="cta-actions">
+      <a href="mailto:halo@novastudio.id" class="btn-primary">Kirim Pesan</a>
+      <a href="tel:+6281234567890" class="btn-outline">+62 812 3456 7890</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">NOV<span>A</span></div>
+    <div class="footer-copy">© 2025 Nova Studio. Semua hak dilindungi.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+        ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        ring.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        ring.style.transform = 'translate(-50%, -50%) scale(1)';
+        ring.style.opacity = '0.5';
+      });
+    });
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Stat Counter Animation
+    function animateCount(el, target) {
+      let start = 0;
+      const duration = 2000;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statsEl = document.querySelector('.stats');
+    let counted = false;
+    const statsObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        const nums = document.querySelectorAll('.stat-num');
+        animateCount(nums[0].childNodes[0], 120);
+        animateCount(nums[1].childNodes[0], 98);
+        animateCount(nums[2].childNodes[0], 6);
+        animateCount(nums[3].childNodes[0], 15);
+      }
+    }, { threshold: 0.5 });
+    if (statsEl) statsObserver.observe(statsEl);
+  </script>
+</body>
+</html>
