@@ -1,0 +1,48 @@
+{
+  "perusahaan": {
+    "nomor_seri": "005071804931545360",
+    "nama": "KM. MBUH APA"
+  },
+  
+  "pengusaha": {
+    "nama": "PT CAHAYA NUSANTARA ENERGI",
+    "alamat": "JL. TEMBUS KALIMALANG NO.001",
+    "kota": "SEMARANG",
+    "provinsi": "JAWA TENGAH",
+    "kode_pos": "XXXXX",
+    "kode": "#123456789012300000",
+    "npwp": "1234567890123",
+    "tanggal": "15 Maret 2026"
+  },
+
+  "pembeli": {
+    "nama": "NADIA AYU WIBAWANTI",
+    "alamat": "JALAN BLANAK NO 99 ",
+    "kota": "BEKASI TEGAL",
+    "provinsi": "JAWA TENGAH",
+    "kode": "#95399355750100000000",
+    "npwp": "953993557501000",
+    "nik": "-",
+    "paspor": "-",
+    "identitas": "-",
+    "email": "-"
+  },
+
+  "barang": {
+    "kode": "271000",
+    "nama": "Minyak Diesel",
+    "harga": "Rp 10.000",
+    "qty": "40.000,00 Liter",
+    "persen": "(0,00%)",
+    "ppnbm": "Rp 0,00",
+    "total": "400.000.000,00"
+  },
+
+  "pajak": {
+    "total": "400.000.000,00",
+    "potongan": "0,00",
+    "dpp": "356.000.000,00",
+    "ppn": "40.000.000,00",
+    "ppnbm": "0,00"
+  }
+}
